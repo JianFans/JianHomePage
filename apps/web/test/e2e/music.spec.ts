@@ -18,7 +18,7 @@ test('从首页进入音乐目录，查看曲目平台并使用同一个试听�
   ])
   const unplayable = page.getByRole('listitem').filter({ hasText: '示例曲目 02' })
   await expect(unplayable.getByRole('button', { name: /试听/ })).toHaveCount(0)
-  await expect(unplayable.getByRole('link', { name: /QQ 音乐/ })).toBeVisible()
+  await expect(unplayable.getByTestId('platform-primary')).toBeVisible()
   await page.getByRole('button', { name: '试听示例曲目 01' }).click()
   const dock = page.getByTestId('audio-dock')
   await expect(dock).toHaveCount(1)

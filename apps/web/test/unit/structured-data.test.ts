@@ -38,4 +38,13 @@ describe('首页结构化数据', () => {
     expect(serialized).not.toContain('</script>')
     expect(serialized).toContain('\\u003C/script\\u003E')
   })
+
+  it('结构化事件状态与可见取消状态一致', () => {
+    const cancelled = structuredClone(snapshot)
+    cancelled.events[0]!.status = 'cancelled'
+
+    const event = buildStructuredData(cancelled, 'zh-CN')['@graph'].find(item => item['@type'] === 'MusicEvent')
+
+    expect(event?.eventStatus).toBe('https://schema.org/EventCancelled')
+  })
 })

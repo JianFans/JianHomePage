@@ -64,7 +64,7 @@ it('从发布快照生成静态 SEO head', async () => {
   expect(metaByName.get('og:image')).toBe('https://release.yujian.me/media/hero-stage.webp')
   expect(head.link?.find(link => link.rel === 'icon')?.href).toBe('/site/favicon.svg')
   expect(head.link?.find(link => link.rel === 'canonical')?.href).toBe('https://release.yujian.me')
-  expect(config.nitro?.prerender?.routes).toEqual(expect.arrayContaining(['/robots.txt', '/sitemap.xml', '/music/', '/video/', '/events/', '/moments/']))
+  expect(config.nitro?.prerender?.routes).toEqual(expect.arrayContaining(['/robots.txt', '/sitemap.xml', '/llms.txt', '/music/', '/video/', '/events/', '/moments/']))
 
   const nuxtRuntimePattern = config.nitro?.externals?.inline?.find(value => value instanceof RegExp)
   expect(nuxtRuntimePattern).toBeInstanceOf(RegExp)

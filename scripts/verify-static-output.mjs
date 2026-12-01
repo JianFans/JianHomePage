@@ -11,7 +11,7 @@ import {
 export const DEFAULT_INITIAL_SCRIPT_BUDGET = 320 * 1024
 
 const pageFiles = ['index.html', 'music/index.html', 'video/index.html', 'events/index.html', 'moments/index.html']
-const requiredFiles = [...pageFiles, 'robots.txt', 'sitemap.xml']
+const requiredFiles = [...pageFiles, 'robots.txt', 'sitemap.xml', 'llms.txt']
 const runtimeContentApiPattern = /(?:\/api\/(?:content|homepage|snapshot)\b|CONTENT_(?:API|ENDPOINT|SNAPSHOT_URL)|runtime-content-api)/i
 const textExtensions = new Set(['.html', '.js', '.mjs', '.json'])
 
@@ -131,6 +131,37 @@ export async function verifyStaticOutput(
   const root = resolve(outputDirectory)
   for (const name of requiredFiles) {
     await requireFile(root, name)
+  }
+
+  const llms = await readFile(resolveInside(root, 'llms.txt'), 'utf8')
+  if (!/^# .+\n/.test(llms) || /<!doctype html|<html\b/i.test(llms)) {
+    throw new Error('llms.txt 必须是包含站点标题的 Markdown 文件，不能是 HTML 回退')
+  }
+  const sitemap = await readFile(resolveInside(root, 'sitemap.xml'), 'utf8')
+  if (!/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset\b/.test(sitemap) || !/<\/urlset>\s*$/.test(sitemap)) {
+    throw new Error('sitemap.xml 格式无效')
+  }
+  const canonicalUrls = new Set()
+  for (const page of pageFiles) {
+    const html = await readFile(resolveInside(root, page), 'utf8')
+    const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1]
+    if (!canonical) throw new Error(`${page} 缺少 canonical URL`)
+    canonicalUrls.add(canonical.replaceAll('&amp;', '&'))
+  }
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => (
+    match[1].replaceAll('&amp;', '&')
+  ))
+  if (!sitemapUrls.length || sitemapUrls.length !== canonicalUrls.size || sitemapUrls.some(url => !canonicalUrls.has(url))) {
+    throw new Error('sitemap.xml 包含非 canonical 页面 URL')
+  }
+  const sitemapUrl = `${new URL([...canonicalUrls][0]).origin}/sitemap.xml`
+  const robotsLines = (await readFile(resolveInside(root, 'robots.txt'), 'utf8')).split(/\r?\n/)
+  if (!robotsLines.includes(`Sitemap: ${sitemapUrl}`)) {
+    throw new Error('robots.txt 未声明正式域名 sitemap')
+  }
+  const llmsUrls = [...llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => match[1])
+  if (!llmsUrls.length || llmsUrls.length !== canonicalUrls.size || llmsUrls.some(url => !canonicalUrls.has(url))) {
+    throw new Error('llms.txt 包含非 canonical 页面 URL')
   }
 
   const checkedReferences = new Set()

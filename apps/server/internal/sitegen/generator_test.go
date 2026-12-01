@@ -131,6 +131,9 @@ func TestEmbeddedVueRendersSnapshotWithoutNode(t *testing.T) {
 	if !strings.Contains(string(files["sitemap.xml"]), "<loc>https://yujian.me/moments/</loc>") {
 		t.Error("missing moments catalog sitemap entry")
 	}
+	if !strings.Contains(string(files["llms.txt"]), "# 遇健我") || !strings.Contains(string(files["llms.txt"]), "https://yujian.me/music/") {
+		t.Error("missing llms public content index")
+	}
 	for _, fragment := range []string{`<h1`, `全部音乐作品`, `rel="canonical" href="https://yujian.me/music/"`, `id="track_1765c647-056c-47ac-b130-b738ed8744e1"`} {
 		if !strings.Contains(string(files["music/index.html"]), fragment) {
 			t.Errorf("rendered music catalog missing %q", fragment)

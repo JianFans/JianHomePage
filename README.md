@@ -17,7 +17,7 @@
 - `/moments/` 展示发布快照中的全部片段，并保留片段说明和内容跳转目标。
 - `zh-CN` / `en` 双语：优先读取 `localStorage`，其次读取浏览器语言，无法识别时回退到默认语言并显示非阻断提示。
 - 单实例音乐试听：封面播放入口、底部 Dock、进度控制、上一首/下一首和平台降级入口。
-- 静态 SEO：canonical、Open Graph、JSON-LD、`robots.txt` 和 `sitemap.xml`。
+- 搜索和内容发现：canonical、Open Graph、JSON-LD、`robots.txt`、`sitemap.xml` 与快照驱动的 `llms.txt`。
 - Nuxt 管理端：OIDC 托管登录、独立模块导航、站点资料设置、历史版本与只读差异对比、服务端版本复制、统一保存、动画 Toast、音乐作品与曲目、影像、现场、片段、首页编排、引用安全删除、隔离预览、字段素材选择与上传及审核发布操作台。
 - Go 一体化服务：内嵌管理端、PostgreSQL、OIDC、S3 兼容对象存储、Vue 静态渲染、Pages Direct Upload 与持久化任务恢复。
 - 验证体系：ESLint、TypeScript、Vitest 覆盖率、Playwright、axe、Go test、Go vet、Go 覆盖率、容器检查、静态产物校验和独立的生产依赖审计。
@@ -164,7 +164,7 @@ pnpm verify:edgeone
 - 内部跳转是否映射到实际生成的静态锚点。
 - 本地素材的文件大小、MIME 和 SHA-256。
 - 静态产物不包含运行时内容 API 标记。
-- `index.html`、`music/index.html`、`video/index.html`、`events/index.html`、`moments/index.html`、`robots.txt`、`sitemap.xml` 和各页首屏脚本预算。
+- `index.html`、`music/index.html`、`video/index.html`、`events/index.html`、`moments/index.html`、`robots.txt`、`sitemap.xml`、`llms.txt` 和各页首屏脚本预算。
 
 ## 测试与发布门禁
 

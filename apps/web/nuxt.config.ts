@@ -49,7 +49,7 @@ export default defineNuxtConfig({
       inline: [/[/\\]nuxt[/\\]dist[/\\]/],
     },
     prerender: {
-      routes: ['/robots.txt', '/sitemap.xml', MUSIC_CATALOG_PATH, VIDEO_CATALOG_PATH, EVENT_CATALOG_PATH, MOMENT_CATALOG_PATH],
+      routes: ['/robots.txt', '/sitemap.xml', '/llms.txt', MUSIC_CATALOG_PATH, VIDEO_CATALOG_PATH, EVENT_CATALOG_PATH, MOMENT_CATALOG_PATH],
     },
   },
   runtimeConfig: {

@@ -3,7 +3,7 @@ import { renderToString } from '@vue/server-renderer'
 import type { YujianContentSnapshot } from '@yujian/schema'
 import App from './App.vue'
 import { buildStructuredData, serializeStructuredData } from '../utils/structured-data'
-import { renderRobots, renderSitemap } from '../utils/crawler-files'
+import { renderLlms, renderRobots, renderSitemap } from '../utils/crawler-files'
 import { musicCatalogMetadata } from '../utils/music-catalog'
 import { videoCatalogMetadata } from '../utils/video-catalog'
 import { eventCatalogMetadata } from '../utils/event-catalog'
@@ -64,6 +64,11 @@ async function render(raw: string, snapshotURL: string) {
     moments: await renderPage('moments', momentCatalogMetadata(snapshot, locale), snapshotURL),
     robots: renderRobots(snapshot.site.canonicalUrl),
     sitemap: renderSitemap(snapshot.site.canonicalUrl),
+    llms: renderLlms(
+      snapshot.site.canonicalUrl,
+      snapshot.site.brand[locale],
+      snapshot.site.artistName[locale],
+    ),
   }
 }
 

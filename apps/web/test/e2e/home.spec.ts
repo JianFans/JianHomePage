@@ -195,7 +195,19 @@ test.describe('桌面首页', () => {
 
     const sitemap = await request.get('/sitemap.xml')
     expect(sitemap.ok()).toBe(true)
-    expect(await sitemap.text()).toContain('<loc>https://yujian.me/</loc>')
+    expect(sitemap.headers()['content-type']).toMatch(/^application\/xml/i)
+    expect(await sitemap.text()).toContain('<loc>https://yujian.me</loc>')
+
+    const llms = await request.get('/llms.txt')
+    expect(llms.ok()).toBe(true)
+    expect(llms.headers()['content-type']).toMatch(/^text\/(?:markdown|plain)(?:;\s*charset=utf-8)?/i)
+    expect(await llms.text()).toContain('# 遇健我')
+
+    for (const path of ['/music/', '/video/', '/events/', '/moments/']) {
+      const response = await request.get(path)
+      expect(response.ok(), `${path} should be a real public page`).toBe(true)
+      expect(response.headers()['content-type']).toMatch(/^text\/html/i)
+    }
   })
 })
 

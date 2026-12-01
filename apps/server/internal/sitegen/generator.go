@@ -140,6 +140,7 @@ func (generator *Generator) Generate(parent context.Context, raw []byte) (map[st
 		Moments string `json:"moments"`
 		Robots  string `json:"robots"`
 		Sitemap string `json:"sitemap"`
+		Llms    string `json:"llms"`
 	}
 	if err := vm.ExportTo(promise.Result(), &document); err != nil {
 		return nil, errors.New("invalid renderer output")
@@ -156,7 +157,7 @@ func (generator *Generator) Generate(parent context.Context, raw []byte) (map[st
 	if _, exists := generator.files[snapshotPath]; exists {
 		return nil, errors.New("snapshot path conflicts with a public asset")
 	}
-	sizes := []int{len(document.Robots), len(document.Sitemap), len(raw)}
+	sizes := []int{len(document.Robots), len(document.Sitemap), len(document.Llms), len(raw)}
 	for _, page := range pages {
 		sizes = append(sizes, len(page))
 	}
@@ -178,6 +179,7 @@ func (generator *Generator) Generate(parent context.Context, raw []byte) (map[st
 	files["moments/index.html"] = []byte(document.Moments)
 	files["robots.txt"] = []byte(document.Robots)
 	files["sitemap.xml"] = []byte(document.Sitemap)
+	files["llms.txt"] = []byte(document.Llms)
 	return files, ctx.Err()
 }
 

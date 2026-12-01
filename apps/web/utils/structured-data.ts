@@ -70,7 +70,9 @@ export function buildStructuredData(
       '@id': `${canonicalUrl}/#${event.id}`,
       name: resolveLocalized(event.title, locale),
       startDate: event.dateTime,
-      eventStatus: 'https://schema.org/EventScheduled',
+      eventStatus: event.status === 'cancelled'
+        ? 'https://schema.org/EventCancelled'
+        : 'https://schema.org/EventScheduled',
       url: event.detailUrl,
       performer: { '@id': artistId },
       location: {
