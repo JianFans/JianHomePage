@@ -65,7 +65,7 @@ if (!process.argv.includes('--public-only')) {
   await writeFile(resolve(adminBundle, 'asset-manifest.json'), `${JSON.stringify({ version: 1, files })}\n`)
 }
 const manifest = JSON.parse(await readFile(resolve(bundle, 'public/site/.vite/manifest.json'), 'utf8'))
-await cp(resolve(web, 'standalone/favicon.svg'), resolve(bundle, 'public/site/favicon.svg'))
+await cp(resolve(web, 'public/site/favicon.svg'), resolve(bundle, 'public/site/favicon.svg'))
 const entry = Object.values(manifest).find(item => item.isEntry)
 if (!entry) throw new Error('Missing standalone browser entry')
 const styles = Object.values(manifest).filter(item => item.file.endsWith('.css')).map(item => `/site/${item.file}`)

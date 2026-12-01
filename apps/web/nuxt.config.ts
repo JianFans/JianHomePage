@@ -79,6 +79,7 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: seoAsset ? 'summary_large_image' : 'summary' },
       ],
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/site/favicon.svg' },
         { rel: 'canonical', href: buildSnapshot.site.canonicalUrl },
       ],
     },
