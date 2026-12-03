@@ -58,12 +58,12 @@ Base URL: ${base}/
 - [现场信息](${eventCatalogUrl(canonicalUrl)}): 查看现场安排、地点、时间和状态。
 - [片段](${momentCatalogUrl(canonicalUrl)}): 查看已发布的图片、GIF 或其他片段内容。
 
-## 发现文件
+## 机器可读入口
 
 - [robots.txt](${base}/robots.txt): 公开抓取规则和 sitemap 入口。
 - [sitemap.xml](${base}/sitemap.xml): 公开页面的规范 URL 清单。
 
-## 内容说明
+## 内容边界
 
 - 本站是音乐人 ${artistName} 的粉丝站，页面内容根据已发布的静态快照生成。
 - 音乐、视频及社交平台链接指向对应第三方平台，本站不代表这些平台。
@@ -72,7 +72,7 @@ Base URL: ${base}/
 }
 
 export function renderRobots(canonicalUrl: string): string {
-  return `# Public pages and their rendering resources are crawlable.
+  return `# Public pages and rendering resources are crawlable; robots.txt is not access control.
 User-agent: *
 Allow: /
 
@@ -88,7 +88,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# Model-training crawlers; this public fan-site policy allows them.
+# Model-training crawlers; the current public policy allows them.
 User-agent: GPTBot
 Allow: /
 User-agent: ClaudeBot
