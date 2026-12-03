@@ -48,13 +48,20 @@ export function renderLlms(canonicalUrl: string, siteName: string, artistName: s
 
 > 面向音乐人 ${artistName} 的粉丝站，按发布快照展示音乐、影像、现场信息与相关片段。
 
+Base URL: ${base}/
+
 ## 公开页面
 
-- [首页](${base})
-- [音乐作品](${musicCatalogUrl(canonicalUrl)})
-- [影像作品](${videoCatalogUrl(canonicalUrl)})
-- [现场信息](${eventCatalogUrl(canonicalUrl)})
-- [片段](${momentCatalogUrl(canonicalUrl)})
+- [首页](${base}/): 查看站点介绍与首页精选内容。
+- [音乐作品](${musicCatalogUrl(canonicalUrl)}): 查看发布快照中的全部音乐作品与曲目。
+- [影像作品](${videoCatalogUrl(canonicalUrl)}): 查看发布快照中的全部影像作品与平台入口。
+- [现场信息](${eventCatalogUrl(canonicalUrl)}): 查看现场安排、地点、时间和状态。
+- [片段](${momentCatalogUrl(canonicalUrl)}): 查看已发布的图片、GIF 或其他片段内容。
+
+## 发现文件
+
+- [robots.txt](${base}/robots.txt): 公开抓取规则和 sitemap 入口。
+- [sitemap.xml](${base}/sitemap.xml): 公开页面的规范 URL 清单。
 
 ## 内容说明
 
@@ -65,7 +72,36 @@ export function renderLlms(canonicalUrl: string, siteName: string, artistName: s
 }
 
 export function renderRobots(canonicalUrl: string): string {
-  return `User-agent: *
+  return `# Public pages and their rendering resources are crawlable.
+User-agent: *
+Allow: /
+
+# Search and indexing crawlers.
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers; this public fan-site policy allows them.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# User-requested page retrieval.
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: ${canonicalBase(canonicalUrl)}/sitemap.xml`
