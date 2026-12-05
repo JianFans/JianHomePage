@@ -23,10 +23,10 @@
   "devDependencies": {
     "@nuxt/test-utils": "4.4.0",
     "@playwright/test": "1.65.1",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "2.6.0",
     "happy-dom": "21.0.4",
-    "vitest": "5.1.1",
+    "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
   }
 }
