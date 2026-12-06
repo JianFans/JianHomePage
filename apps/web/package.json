@@ -25,17 +25,17 @@
     "vue-router": "5.5.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@nuxt/test-utils": "4.4.0",
-    "@playwright/test": "1.65.1",
-    "@types/node": "26.6.6",
-    "@vitejs/plugin-vue": "6.0.11",
-    "@vitest/coverage-v8": "5.1.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "@vue/server-renderer": "3.5.46",
     "@vue/test-utils": "2.6.0",
     "happy-dom": "21.0.4",
-    "vite": "8.3.8",
-    "vitest": "5.1.1",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
   }
 }
